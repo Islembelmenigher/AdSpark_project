@@ -1,8 +1,6 @@
 <div align="center">
   <br />
-    <a href="https://youtu.be/J6kttoGEiA4" target="_blank">
-      <img src="public/readme/readme-hero.webp" alt="Project Banner">
-    </a>
+    <img src="public/readme/readme-hero.webp" alt="Project Banner">
   <br />
 
   <div>
@@ -15,10 +13,6 @@
   </div>
 
   <h3 align="center">AdMuse | AI Ad Studio</h3>
-
-   <div align="center">
-     Build this project step by step with our detailed tutorial on <a href="https://www.youtube.com/watch?v=XUkNR-JfHwo" target="_blank"><b>JavaScript Mastery</b></a> YouTube. Join the JSM family!
-    </div>
 </div>
 
 ## 📋 <a name="table">Table of Contents</a>
@@ -27,16 +21,6 @@
 2. ⚙️ [Tech Stack](#tech-stack)
 3. 🔋 [Features](#features)
 4. 🤸 [Quick Start](#quick-start)
-5. 🔗 [Assets](#links)
-6. 🚀 [More](#more)
-
-## 🚨 Tutorial
-
-This repository contains the code corresponding to an in-depth tutorial available on our YouTube channel, <a href="https://youtu.be/J6kttoGEiA4" target="_blank"><b>JavaScript Mastery</b></a>.
-
-If you prefer visual learning, this is the perfect resource for you. Follow our tutorial to learn how to build projects like these step-by-step in a beginner-friendly manner!
-
-<a href="https://youtu.be/J6kttoGEiA4" target="_blank"><img src="https://github.com/sujatagunale/EasyRead/assets/151519281/1736fca5-a031-4854-8c09-bc110e3bc16d" /></a>
 
 ## <a name="introduction">✨ Introduction</a>
 
@@ -44,17 +28,13 @@ AdMuse is an AI ad studio that turns ordinary product photos into professional a
 
 Around the image workflow, the project covers accounts, teams, Free, Pro and Team plans with real checkout, and a credit system that never double charges, along with the system design decisions behind each part.
 
-If you're getting started and need assistance or face any bugs, join our active Discord community with over **50k+** members. It's a place where people help each other out.
-
-<a href="https://discord.com/invite/n6EdbFJ" target="_blank"><img src="https://github.com/sujatagunale/EasyRead/assets/151519281/618f4872-1e10-42da-8213-1d69e486d02e" /></a>
-
 ## <a name="tech-stack">⚙️ Tech Stack</a>
 
 - **[Next.js](https://nextjs.org/)** is a React framework for building full-stack web applications with routing, server rendering and API endpoints in a single project. It powers the AdMuse interface and the server-side logic behind generation and credits.
 
-- **[Cloudinary](https://cld.media/javascriptmastery)** is a media platform for storing, transforming, optimizing and delivering images at scale. In AdMuse it handles uploads, AI generation, every edit and resize, and fast delivery of the results.
+- **[Cloudinary](https://cloudinary.com/)** is a media platform for storing, transforming, optimizing and delivering images at scale. In AdMuse it handles uploads, AI generation, every edit and resize, and fast delivery of the results.
 
-- **[Clerk](https://go.clerk.com/js-mastery)** is an authentication and user management platform with prebuilt UI components. In AdMuse it handles sign-in, teams where people invite each other, and subscription billing for the Free, Pro and Team plans.
+- **[Clerk](https://clerk.com/)** is an authentication and user management platform with prebuilt UI components. In AdMuse it handles sign-in, teams where people invite each other, and subscription billing for the Free, Pro and Team plans.
 
 - **[Prisma](https://www.prisma.io/)** is a TypeScript ORM that gives type-safe access to a database through a generated client. In AdMuse it connects to Prisma Postgres to store chats, images and credits, with a database that enforces your rules.
 
@@ -99,7 +79,8 @@ Make sure you have the following installed on your machine:
 **Cloning the Repository**
 
 ```bash
-git clone 
+git clone https://github.com/Islembelmenigher/AdSpark_project.git
+cd AdSpark_project
 ```
 
 **Installation**
@@ -137,7 +118,7 @@ CLOUDINARY_API_SECRET=
 CLOUDINARY_URL=
 ```
 
-Replace the placeholder values with your real credentials. You can get these by signing up at: [**Cloudinary**](https://cld.media/javascriptmastery), [**Clerk**](https://go.clerk.com/js-mastery) and [**Prisma**](https://www.prisma.io/).
+Replace the placeholder values with your real credentials. You can get these by signing up at: [**Cloudinary**](https://cloudinary.com/), [**Clerk**](https://clerk.com/) and [**Prisma**](https://www.prisma.io/).
 
 **Running the Project**
 
@@ -146,22 +127,3 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser to view the project.
-
-## <a name="links">🔗 Assets</a>
-
-Assets and snippets used in the project can be found in the **[video kit](https://jsmastery.com/video-kit/40132ff2-4ab8-47a7-9539-70ead4013821)**.
-
-<a href="https://jsmastery.com/video-kit/40132ff2-4ab8-47a7-9539-70ead4013821" target="_blank">
-  <img src="public/readme/readme-videokit.webp" alt="Video Kit Banner">
-</a>
-
-## <a name="more">🚀 More</a>
-
-**Advance your skills with our Pro Course**
-
-Enjoyed creating this project? Dive deeper into our PRO courses for a richer learning adventure. They're packed with
-detailed explanations, cool features, and exercises to boost your skills. Give it a go!
-
-<a href="https://jsmastery.com/course/agentic-engineering-course" target="_blank">
-  <img src="public/readme/readme-jsmpro.webp" alt="Project Banner">
-</a># AdSpark_project
