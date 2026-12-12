@@ -7,7 +7,7 @@ import { PanelSkeleton, PlanPanel } from "@/components/profile/plan-panel";
 import { ProfileFrame } from "@/components/profile/profile-frame";
 import { UsagePanel } from "@/components/profile/usage-panel";
 
-export const metadata: Metadata = { title: "Plan & Billing · AdMuse" };
+export const metadata: Metadata = { title: "Plan & Billing · AdSpark" };
 
 /**
  * `/profile/billing` (plan 13): the plan panel, this month's usage and the monthly

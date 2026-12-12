@@ -5,7 +5,7 @@ import { getProfileUser } from "@/lib/clerk/profile";
 import { placeholderPortrait } from "./photo";
 
 /**
- * The "ADMUSE CREATIVE PROFILE" card (plan 13): the user's Clerk photo, or the
+ * The "ADSPARK CREATIVE PROFILE" card (plan 13): the user's Clerk photo, or the
  * placeholder portrait when they haven't uploaded one.
  */
 export async function PortraitCard() {
@@ -23,7 +23,7 @@ export async function PortraitCard() {
       />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-ink/60 to-transparent" />
       <p className="absolute bottom-5 left-5 font-display text-md font-medium uppercase leading-snug tracking-label text-cream">
-        AdMuse
+        AdSpark
         <br />
         Creative
         <br />

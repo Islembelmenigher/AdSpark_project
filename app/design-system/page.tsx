@@ -44,7 +44,7 @@ import { Swatch } from "./_specimens/swatch";
 import { TypeScale } from "./_specimens/type-scale";
 
 export const metadata: Metadata = {
-  title: "Design system · AdMuse",
+  title: "Design system · AdSpark",
   robots: { index: false, follow: false },
 };
 
@@ -103,7 +103,7 @@ export default function DesignSystemPage() {
               System
             </h1>
             <p className="mt-6 font-display text-sm uppercase tracking-eyebrow md:text-nav lg:whitespace-nowrap">
-              The visual language of AdMuse
+              The visual language of AdSpark
             </p>
           </div>
 
@@ -183,7 +183,7 @@ export default function DesignSystemPage() {
         <Panel title="Form elements">
           <div className="flex flex-col gap-4">
             <Input label="Email address" icon={Mail} type="email" placeholder="Email address" />
-            <PasswordInput label="Password" placeholder="Password" defaultValue="admuse26" autoComplete="off" />
+            <PasswordInput label="Password" placeholder="Password" defaultValue="adspark26" autoComplete="off" />
             <Checkbox label="Remember me" defaultChecked />
             {/* The sign-in and sign-up pages' sizes (plan 04). */}
             <Tag tone="mint" size="lg" className="self-start">Sign in</Tag>

@@ -1,7 +1,7 @@
 /**
  * PLACEHOLDER photos from Unsplash (free licence) for the sign-in and sign-up pages
  * (plan 03). Picked to be unbranded and close in tone to the designs; replace them
- * with AdMuse's own product shots. Host allowed in next.config.ts.
+ * with AdSpark's own product shots. Host allowed in next.config.ts.
  */
 const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}`;
 

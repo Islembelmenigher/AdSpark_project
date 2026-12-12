@@ -98,7 +98,7 @@ Text sizes (each with its own line height):
 | Token | Size / line height | Used for |
 |---|---|---|
 | `--text-hero` | 80 / 0.95 | "DESIGN SYSTEM" (phone: 48) |
-| `--text-specimen` | 160 / 1 | "Aa" |
+| `--text-specimen` | 136 / 1 | "Aa" |
 | `--text-h1` | 48 / 1.1 | headline |
 | `--text-h2` | 24 / 1.2 | panel titles |
 | `--text-logo` | 28 / 1 | wordmark |
@@ -108,7 +108,7 @@ Text sizes (each with its own line height):
 | `--text-xs` | 12 / 1.3 | captions, tag labels |
 
 Tracking:
-- `--tracking-eyebrow` 0.3em ("THE VISUAL LANGUAGE OF ADMUSE")
+- `--tracking-eyebrow` 0.3em ("THE VISUAL LANGUAGE OF ADSPARK")
 - `--tracking-label` 0.04em (uppercase nav and buttons)
 - `--tracking-display` -0.01em
 
@@ -126,7 +126,7 @@ Pills use the built-in `rounded-full`.
 
 Glows:
 - `--shadow-glow` `0 0 48px 8px rgb(110 207 192 / 0.35)`
-- `--blur-glow` 18px, for the diagonal mint and teal streaks drawn by `<Glow />`
+- `--blur-glow` 10px, for the diagonal mint and teal streaks drawn by `<Glow />`
 
 Focus:
 - every interactive component uses `focus-visible:outline-2 outline-offset-2 outline-teal`.
@@ -168,7 +168,7 @@ The page is centered at 1392 px wide with 24 px gutters and 24 px gaps between r
 
 1. **Header** (`AppHeader`): a bordered rounded panel. Logo and wordmark on the left. In the center, three links, each an icon plus an uppercase display label: Chat Studio (message-circle), Pricing (zap), Profile (user). On the right, a bell `IconButton` and an avatar with a chevron.
 2. **Hero** inside a `CornerFrame`, in 3 columns:
-   - Left: "DESIGN / SYSTEM" in hero type and the eyebrow "THE VISUAL LANGUAGE OF ADMUSE", over an orbit circle with a diagonal line in `line-soft` and two `Glow` streaks.
+   - Left: "DESIGN / SYSTEM" in hero type and the eyebrow "THE VISUAL LANGUAGE OF ADSPARK", over an orbit circle with a diagonal line in `line-soft` and two `Glow` streaks.
    - Center: the hero photo with `radius-media`.
    - Right: the four anchor links, a teal bar and a vertical `Barcode`.
 3. **Tokens row** (`#tokens`), columns 5fr / 7fr:
@@ -193,7 +193,7 @@ The page is centered at 1392 px wide with 24 px gutters and 24 px gaps between r
 ## Steps
 
 - [x] 1. Tooling: add `.nvmrc` (`24`) and the `typecheck` script, and `npm install lucide-react@1.81.0` (check: `npm ls lucide-react`, `npm run typecheck`).
-- [x] 2. Tokens and fonts: rewrite `app/globals.css` (reset the defaults, add the tokens above, set the body to cream/ink/sans), load Chakra Petch and Inter in `app/layout.tsx` (title "AdMuse"), and replace the starter `app/page.tsx` (check: `npm run lint && npm run typecheck`, `/` renders cream with the logo).
+- [x] 2. Tokens and fonts: rewrite `app/globals.css` (reset the defaults, add the tokens above, set the body to cream/ink/sans), load Chakra Petch and Inter in `app/layout.tsx` (title "AdSpark"), and replace the starter `app/page.tsx` (check: `npm run lint && npm run typecheck`, `/` renders cream with the logo).
 - [x] 3. Decorative primitives: `lib/cx.ts`, `Logo`, `CornerFrame`, `Barcode`, `Glow`, `ImageTile`, `Avatar` (check: typecheck).
 - [x] 4. Controls: `Button`, `IconButton`, `Tag`, `ChoicePills`, `Input`, `PasswordInput`, `Checkbox` (check: typecheck, lint).
 - [x] 5. Containers and navigation: `Panel`, `ActionCard`, `NavItem`, `AppHeader` (check: typecheck, lint).

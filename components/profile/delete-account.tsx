@@ -35,7 +35,7 @@ export function DeleteAccountForm({ resuming }: { resuming: boolean }) {
         window.location.assign("/sign-up");
       } catch (caught) {
         console.error("[delete account]", caught);
-        setError("Couldn't reach AdMuse. Press Delete again.");
+        setError("Couldn't reach AdSpark. Press Delete again.");
       }
     });
   }

@@ -53,7 +53,7 @@ export default function StudioLayout({ children }: LayoutProps<"/">) {
               </Suspense>
             </InlineError>
           </div>
-          <Barcode value="ADMUSE-STUDIO-CHAT-HISTORY-2026" size="h-5 w-32" className="mt-4" />
+          <Barcode value="ADSPARK-STUDIO-CHAT-HISTORY-2026" size="h-5 w-32" className="mt-4" />
           <div className="mt-4 border-t border-line-soft pt-4">
             {/* You, and the workspace the chats above belong to (Personal or a team), in one menu. */}
             <AccountMenu place="sidebar" />

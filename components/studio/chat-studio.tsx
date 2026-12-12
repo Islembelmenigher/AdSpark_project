@@ -190,7 +190,7 @@ export function ChatStudio({ chat, usage }: ChatStudioProps) {
         if (reply.action === "generate") followRound.current = true;
       } catch {
         // The answer was lost; the key stays, so pressing again can't queue it twice.
-        setNotice("We couldn't reach AdMuse. Try again.");
+        setNotice("We couldn't reach AdSpark. Try again.");
       }
     });
   }
@@ -213,7 +213,7 @@ export function ChatStudio({ chat, usage }: ChatStudioProps) {
         if ("error" in result) setExtendError(result.error);
       } catch {
         // The answer was lost; the key stays, so pressing again can't queue a second fill.
-        setExtendError("We couldn't reach AdMuse. Try again.");
+        setExtendError("We couldn't reach AdSpark. Try again.");
       }
     });
   }
@@ -233,7 +233,7 @@ export function ChatStudio({ chat, usage }: ChatStudioProps) {
         setMode("generate");
         setNotice(headline ? "Headline saved." : "Headline removed.");
       } catch {
-        setError("We couldn't reach AdMuse. Try again.");
+        setError("We couldn't reach AdSpark. Try again.");
       }
     });
   }
@@ -259,7 +259,7 @@ export function ChatStudio({ chat, usage }: ChatStudioProps) {
           setPrompt("");
         } catch {
           // The answer was lost; the key stays, so pressing again can't charge twice.
-          setError("We couldn't reach AdMuse. Try again.");
+          setError("We couldn't reach AdSpark. Try again.");
         }
       });
       return;
@@ -289,7 +289,7 @@ export function ChatStudio({ chat, usage }: ChatStudioProps) {
         setMode("generate");
       } catch {
         // The answer was lost; the key stays, so pressing again can't save it twice.
-        setError("We couldn't reach AdMuse. Try again.");
+        setError("We couldn't reach AdSpark. Try again.");
       }
     });
   }

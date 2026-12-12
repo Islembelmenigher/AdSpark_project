@@ -93,7 +93,7 @@ function SwitchLink({ href, label, face }: { href: string; label: string; face: 
   );
 }
 
-/** "New to AdMuse? Sign up" / "Already have an account? Sign in". */
+/** "New to AdSpark? Sign up" / "Already have an account? Sign in". */
 export function AuthFooter({ text, href, label, face }: { text: string; href: string; label: string; face: Face }) {
   return (
     <p className={cx("mt-6 flex flex-wrap items-center justify-center gap-3 text-lg text-ink-muted", faceClass(face))}>

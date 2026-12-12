@@ -53,7 +53,7 @@ export function SignInForm() {
       }
       return;
     }
-    setNotice("This account needs a sign-in step AdMuse doesn't support yet.");
+    setNotice("This account needs a sign-in step AdSpark doesn't support yet.");
   }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -227,7 +227,7 @@ export function SignInForm() {
         title={
           <>
             Continue <br />
-            with AdMuse
+            with AdSpark
           </>
         }
         subtitle={
@@ -284,7 +284,7 @@ export function SignInForm() {
         <OrDivider face={FACE} />
         <GoogleButton face={FACE} disabled={busy} onClick={google} />
       </form>
-      <AuthFooter face={FACE} text="New to AdMuse?" href="/sign-up" label="Sign up" />
+      <AuthFooter face={FACE} text="New to AdSpark?" href="/sign-up" label="Sign up" />
     </>
   );
 }

@@ -44,7 +44,7 @@ export function MessageBubble({ role, createdAt, author, below, children }: Mess
               <span className="sr-only">: </span>
             </p>
           ) : (
-            <span className="sr-only">{role === "user" ? "You" : "AdMuse"}: </span>
+            <span className="sr-only">{role === "user" ? "You" : "AdSpark"}: </span>
           )}
           {children}
           <When iso={createdAt} className="mt-1 block text-right font-display text-xs text-ink-muted" />

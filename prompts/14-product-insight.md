@@ -23,7 +23,7 @@ A user drops a product photo. Within a few seconds the studio says what it sees 
 - **AI Vision add-on** *(user's choice: yes)*. Endpoint `POST https://api.cloudinary.com/v2/analysis/<cloud>/analyze/ai_vision_general`, Basic auth, body `{ source: { asset_id }, prompts: [one prompt] }`. The prompt embeds a JSON Schema in a ```json fence, the documented way to get structured answers. Answer: `data.analysis.responses[0].value`, a JSON string we parse and validate with zod.
 - **When it runs** *(user's choice)*: right after the upload finishes, with suggestions. The browser calls a new server action `describePhoto({ publicId })`.
 - **Real budget** *(user's choice)*: **2 generations** (one Generate of 2 ads) and about **4 AI Vision calls**.
-- **The insight is cached on the Cloudinary photo itself** (default): context key `admuse_insight` holds the validated JSON, written by the server with the Admin API (`update`, `type: authenticated`).
+- **The insight is cached on the Cloudinary photo itself** (default): context key `adspark_insight` holds the validated JSON, written by the server with the Admin API (`update`, `type: authenticated`).
   - Why: no migration, and Generate gets it free from `confirmUpload`'s existing Admin API read.
   - The browser can't forge it: upload params are server-signed and don't include `context`.
   - Rejected: a new `PhotoInsight` table (a schema change for a value that belongs to one file), or having the browser send the insight back (untrusted input written into our prompt).
@@ -70,7 +70,7 @@ A user drops a product photo. Within a few seconds the studio says what it sees 
 ## Design
 
 - **Principle:** *understand once, store it with the thing it describes, and degrade gracefully.* The photo is analysed at most once (cached on the asset), the result becomes part of the saved prompt (plan 08's write-ahead record), and every vision failure falls back to the prompts that already work.
-- **Data:** no migration. A Cloudinary context key on upload assets: `admuse_insight=<JSON>` (versioned inside: `{"v":1,…}`).
+- **Data:** no migration. A Cloudinary context key on upload assets: `adspark_insight=<JSON>` (versioned inside: `{"v":1,…}`).
 - **Flow, describe** (`describePhoto` server action):
   1. `requireUserId()` → zod (`publicId`) → `isOwnUpload(userId, publicId)` (the caller's own prefix, invariant 1).
   2. **[network call]** Admin API `resource` (as `confirmUpload` already does, now also reading `context`). If it holds a valid insight, return it (0 vision calls).
@@ -153,7 +153,7 @@ A user drops a product photo. Within a few seconds the studio says what it sees 
 ## Result
 
 Shipped:
-- `lib/cloudinary/vision.ts`: `describeProduct` by `asset_id`, zod, 20 s timeout. `ensureInsight` caches the result in the photo's context (`admuse_insight`, `{"v":1,…}`) and pauses vision for 10 min after a 401 or 403. `readInsight` re-cleans the cached value.
+- `lib/cloudinary/vision.ts`: `describeProduct` by `asset_id`, zod, 20 s timeout. `ensureInsight` caches the result in the photo's context (`adspark_insight`, `{"v":1,…}`) and pauses vision for 10 min after a 401 or 403. `readInsight` re-cleans the cached value.
 - `confirmUpload` returns the cached insight. The new `describePhoto` action runs right after an upload. `createChat` uses the insight, or makes one best-effort call, then falls back to `-v2`.
 - Frame 3 and the `-v3` directions in `lib/actions/ad-direction.ts`, with `cleanInsight` dropping fields that contain words the model would draw.
 - The studio shows "Reading your photo…", then "Looks like: …" and three idea pills that fill or extend the prompt. New placeholder: "A couple of words: mood, place, season…".

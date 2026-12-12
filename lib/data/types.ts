@@ -89,7 +89,7 @@ export type UserMessage = {
   editOfAdId: string | null;
 };
 
-/** AdMuse has no language model: an assistant message is the ads a prompt produced. */
+/** AdSpark has no language model: an assistant message is the ads a prompt produced. */
 export type AssistantMessage = {
   id: string;
   role: "assistant";

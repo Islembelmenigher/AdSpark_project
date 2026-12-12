@@ -13,8 +13,8 @@ import { useClerk } from "@clerk/nextjs";
  * A convenience, not a security control: the Clerk session stays valid until this
  * runs, and browsers that restore sessions on restart keep the cookie.
  */
-const FLAG = "admuse:forget-on-close";
-const COOKIE = "admuse_session";
+const FLAG = "adspark:forget-on-close";
+const COOKIE = "adspark_session";
 
 /** Call right before signing in (password or Google), with the checkbox's value. */
 export function rememberSession(remember: boolean) {

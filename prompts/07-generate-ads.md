@@ -28,9 +28,9 @@ On `/`, a signed-in user uploads a product photo, describes the ad and presses G
   - `reference_images: [{ source_type: "managed_asset", asset_id: <the photo's cloudinaryAssetId> }]` (READ permission is checked by Cloudinary).
   - `image_size: { aspect_ratio: "3:4", resolution: "2K" }`. Our formats are 1:1, 4:5 and 16:9; 4:5 is the default view and the API's closest supported ratio is 3:4, so both 4:5 and 1:1 are crops of it. 2K (about 1536 × 2048) keeps the 1080 px renditions from being upscaled. `check:provider` prints `used_by_request`: if 2K costs more than 1 Image Generation credit per image, I stop and ask before building on it.
   - `format: "png"` (the default; a lossless master that renditions recompress with `f_auto`).
-  - `target: { target_type: "managed_asset", public_id: "generations/<generationId>", upload_preset: "admuse_results" }` (invariant 8: deterministic public id).
+  - `target: { target_type: "managed_asset", public_id: "generations/<generationId>", upload_preset: "adspark_results" }` (invariant 8: deterministic public id).
   - `async: true`, no `notification_url` (we poll; a webhook needs a public URL, a signature check and a `check:auth` exception).
-- **Results preset `admuse_results`**, created or fixed by `npm run setup:cloudinary` (idempotent: reads it, then updates or creates it): signed only (`unsigned: false`), `type: authenticated`, `overwrite: false`, `unique_filename: false`, `use_filename: false`, tag `admuse-result`. Without it Cloudinary applies the account's default preset, which nobody chose. The API ignores the preset's `type` (AGENTS.md gotcha), so…
+- **Results preset `adspark_results`**, created or fixed by `npm run setup:cloudinary` (idempotent: reads it, then updates or creates it): signed only (`unsigned: false`), `type: authenticated`, `overwrite: false`, `unique_filename: false`, `use_filename: false`, tag `adspark-result`. Without it Cloudinary applies the account's default preset, which nobody chose. The API ignores the preset's `type` (AGENTS.md gotcha), so…
 - **…each job renames its result to `authenticated`** with `uploader.rename(id, id, { type: "upload", to_type: "authenticated", overwrite: false })`, then reads it back with the Admin API (`asset_id`, `format`, `bytes`, `width`, `height`, zod-validated) before saving the Asset. Until the rename, the file is a public `upload`, but strict transformations already refuse an unsigned URL for it (plan 06 proved this), and only our server knows its id.
 - **Where jobs run: `after()` in the `createChat` server action**, once the transaction has committed. `after` runs even though the action ends in `redirect()` (Next docs, `after.md`). Each of the 2 jobs runs independently (`Promise.allSettled`).
 - **Timing (invariant 10):** start request 15 s; each task check 10 s; checks every 2 s; the whole job's deadline is 90 s from `startedAt`; rename and Admin API read 10 s each. Checks, rename and the Admin read are safe to repeat; **the start is never re-sent** (a repeat bills again).
@@ -98,17 +98,17 @@ On `/`, a signed-in user uploads a product photo, describes the ad and presses G
   - *Polling Cloudinary's task* vs *`notification_url` webhook*: polling works on localhost and needs no public endpoint, signature check or `check:auth` exception; it costs about 15 small requests per job.
   - *Polling a per-message route* vs *server-sent events*: stateless, scoped, cacheable to nothing; 2 s worst-case lag.
   - *Rename after generation* vs *trusting the preset's `type`*: one extra call per ad, because the API ignores `type` and the image must end up private.
-  - *Cost 0 now* vs *charging now*: a smaller plan and a clean lesson 10, but nothing in AdMuse caps real Cloudinary spend until then (see Risks).
+  - *Cost 0 now* vs *charging now*: a smaller plan and a clean lesson 10, but nothing in AdSpark caps real Cloudinary spend until then (see Risks).
 
 ## Cost
 
-- Generations per user action: Generate = **2** Cloudinary Image Generation runs (one per variation). AdMuse charges **0** credits until lesson 10.
+- Generations per user action: Generate = **2** Cloudinary Image Generation runs (one per variation). AdSpark charges **0** credits until lesson 10.
 - Tests: **3 real generations** at most. `check:provider` spends 1 (after asking); one end-to-end Generate in the browser spends 2. Refusal cases (bad `asset_id`, bad preset) start nothing and cost nothing. I ask before any generation beyond these 3.
 
 ## Steps
 
 - [x] 1. `lib/cloudinary/generation.ts`: `startGeneration`, `checkTask`, `findResult` (Admin API by public id, `authenticated` then `upload`), `makePrivate` (rename + read), zod schemas for every response. (check: `npm run typecheck`)
-- [x] 2. `scripts/setup-cloudinary.ts` + `npm run setup:cloudinary` (create or fix `admuse_results`). (check: run it twice; the second run says "already correct")
+- [x] 2. `scripts/setup-cloudinary.ts` + `npm run setup:cloudinary` (create or fix `adspark_results`). (check: run it twice; the second run says "already correct")
 - [x] 3. `lib/jobs/transitions.ts` (`claim`, `saveTask`, `complete`, `fail`, each a compare-and-set) and `lib/jobs/run.ts` (`runJob`, `runJobs`); `lib/actions/generate.ts` (prompt frame, cost 0). (check: typecheck)
 - [x] 4. `lib/data/chats.ts`: the create transaction adds `UsageMonth` and N queued Generations and returns job ids (and re-kick ids on a repeat); `getMessageAds(userId, messageId)`; `AssistantMessage.messageId`. `check:db` gains: N queued jobs with cost 0 and `used` unchanged; repeat key → same chat, still N jobs; claim twice → one wins; complete after fail → 0 rows; fail twice → refunds once; succeeded job has its result Asset; auto-select doesn't override a user's pick. (check: `npm run check:db`, no Cloudinary calls)
 - [x] 5. `scripts/check-provider.ts` + `npm run check:provider`: refusal case first (a throwaway job whose photo has an unknown `asset_id`, run through the real `runJob` → refused, `failed`, no task, 0 credits); then, after typing `yes`, one real generation from a small uploaded check photo through the same functions; prints duration, model, `used_by_request`, the rename, unsigned URL 401 / signed 200; deletes everything it made. (check: all ✅; 1 generation spent)
@@ -142,7 +142,7 @@ On `/`, a signed-in user uploads a product photo, describes the ad and presses G
 - Failed path without spending: `check:provider`'s first case runs the real `runJob` on a throwaway user's queued job whose photo row has an `asset_id` Cloudinary doesn't know. The start is refused, the job ends `failed` with `refused: …`, no task id is saved and 0 credits are used; then the rows are deleted. In the browser, the seeded chats show the Failed tile and the new copy ("The ad failed · you weren't charged.").
 - `curl` the poll route for another user's message id → 404, same body as a random uuid.
 - Prisma Studio: 2 Generations `succeeded` with `providerTaskId`, `startedAt`, `finishedAt`; 2 `result` Assets with `parentId` = the photo; `Chat.selectedAssetId` = the first result; `UsageMonth.used` unchanged.
-- Cloudinary Media Library: `generations/<id>` × 2, type `authenticated`, tag `admuse-result`.
+- Cloudinary Media Library: `generations/<id>` × 2, type `authenticated`, tag `adspark-result`.
 
 ## Risks and open questions
 
@@ -164,7 +164,7 @@ Differences from the plan, and why:
 - **Step order:** jobs and `check:db` (no network) moved before `check:provider`, whose refusal case runs the real `runJob`.
 - **`check:provider` drives the real runner** on a throwaway user's rows, instead of calling the Cloudinary functions alone, so it proves the whole job path; the refusal case doubles as the free "Failed" check.
 - **`findResult`/`makePrivate` became one `finalizeResult`** (read private → else read public and rename → read again), used both after a completed task and to look for an unknown start.
-- **The preset's tags don't apply either**: results are tagged `image-to-image`, not `admuse-result`. The rename still makes them private.
+- **The preset's tags don't apply either**: results are tagged `image-to-image`, not `adspark-result`. The rename still makes them private.
 - **Job code imports Prisma** (`lib/jobs/transitions.ts`), not only `lib/data/`; every transition still takes `userId`.
 - **Signed out, the route is never reached:** the proxy answers `/api/…` with a 307 to sign-in, before `requireUserId()`'s 404.
 - **`check:db`'s seeded-chat count** now accepts at least 5, because `SEED_USER_ID` is a real account that made chats in plan 06.

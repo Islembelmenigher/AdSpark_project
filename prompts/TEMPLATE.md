@@ -8,7 +8,7 @@ Status: review
 
 ## Goal
 
-One paragraph: what a user of AdMuse can do when this is done.
+One paragraph: what a user of AdSpark can do when this is done.
 
 ## Out of scope
 

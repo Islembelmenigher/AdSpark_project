@@ -8,7 +8,7 @@ Status: done
 
 ## Goal
 
-A visitor who isn't signed in and opens any AdMuse page except `/pricing`, `/sign-in` or `/sign-up` lands on `/sign-in`, and returns to the page they asked for afterwards. There they sign in with email and password or with Google, or follow "Sign up" to create an account the same two ways. Both pages look like the attached designs: a framed two-column layout with a product photo, a mint "SIGN IN"/"SIGN UP" tag, a large display headline and a pill form. The form is Clerk's own `<SignIn />`/`<SignUp />` themed with our tokens. Signed in, the studio shows their name and photo in an account menu at the bottom of the sidebar, below 1280 px in the header. From that menu they manage their account or sign out. Every page, layout, route handler and server action gets the real Clerk user id from `requireUserId()`, and a check script fails the build if a server action or route handler forgets to call it first.
+A visitor who isn't signed in and opens any AdSpark page except `/pricing`, `/sign-in` or `/sign-up` lands on `/sign-in`, and returns to the page they asked for afterwards. There they sign in with email and password or with Google, or follow "Sign up" to create an account the same two ways. Both pages look like the attached designs: a framed two-column layout with a product photo, a mint "SIGN IN"/"SIGN UP" tag, a large display headline and a pill form. The form is Clerk's own `<SignIn />`/`<SignUp />` themed with our tokens. Signed in, the studio shows their name and photo in an account menu at the bottom of the sidebar, below 1280 px in the header. From that menu they manage their account or sign out. Every page, layout, route handler and server action gets the real Clerk user id from `requireUserId()`, and a check script fails the build if a server action or route handler forgets to call it first.
 
 ## Out of scope
 
@@ -39,12 +39,12 @@ A visitor who isn't signed in and opens any AdMuse page except `/pricing`, `/sig
   - The proxy runs `clerkMiddleware()`. For a path not on the allow-list (`/sign-in`, `/sign-up`, `/pricing` and their sub-paths) it redirects signed-out requests to sign-in with a return URL.
   - The allow-list is a plain `startsWith` function, not `createRouteMatcher`: the Clerk skill says it's deprecated in v7.
   - `requireUserId()` becomes `(await auth.protect()).userId`. Signed out, a page redirects to sign-in, a server action gets 401 and a route handler gets 404. The `connection()` call goes: `auth()` reads the request headers, which is already per-request data.
-- **"Check the user again inside every server action" becomes a check script**, because today there are no server actions or route handlers to edit. `npm run check:auth` uses the TypeScript compiler AdMuse already has (no new dependency). For every file starting with `"use server"` and every `route.ts`, it checks that each exported function's first statement awaits `requireUserId()`, and fails if one doesn't. It passes today with 0 files, and will catch the first action that forgets.
+- **"Check the user again inside every server action" becomes a check script**, because today there are no server actions or route handlers to edit. `npm run check:auth` uses the TypeScript compiler AdSpark already has (no new dependency). For every file starting with `"use server"` and every `route.ts`, it checks that each exported function's first statement awaits `requireUserId()`, and fails if one doesn't. It passes today with 0 files, and will catch the first action that forgets.
 - **Signed-out header on the auth pages, as drawn.** `AppHeader` gets `variant="public"`: links STUDIO (lucide `Box`) and PRICING (lucide `Tag`), no active link, no actions. The signed-in header keeps Chat Studio, Pricing, Profile. Studio sends a signed-out visitor back to sign-in, which is honest.
-- **Our headline, Clerk's form.** The page renders the tag, headline and subtitle. Clerk's own header (logo, "Sign in to AdMuse") is hidden on the first step only. On later steps (the email code, the second factor) Clerk's header stays, so "Verify your email" still explains the screen.
+- **Our headline, Clerk's form.** The page renders the tag, headline and subtitle. Clerk's own header (logo, "Sign in to AdSpark") is hidden on the first step only. On later steps (the email code, the second factor) Clerk's header stays, so "Verify your email" still explains the screen.
 - **Copy through Clerk's `localization` prop** on `ClerkProvider`:
   - placeholders "Email address", "Password", "First name", "Last name", with labels visually hidden (the design shows placeholders only; the labels stay for screen readers);
-  - sign-in footer "New to AdMuse?" + "Sign up"; sign-up footer "Already have an account?" + "Sign in".
+  - sign-in footer "New to AdSpark?" + "Sign up"; sign-up footer "Already have an account?" + "Sign in".
 - **Social button at the bottom, full-width** (`socialButtonsPlacement: "bottom"`, `socialButtonsVariant: "blockButton"`), with Clerk's "OR" divider between, as drawn.
 - **`elevation: "flush"`** so Clerk's card has no border, shadow or padding of its own and sits in our column.
 - **Tailwind classes win over Clerk's** through `cssLayerName: "clerk"` and `@layer theme, base, clerk, components, utilities;` at the top of `globals.css` (Clerk docs, Bring your own CSS).
@@ -63,7 +63,7 @@ A visitor who isn't signed in and opens any AdMuse page except `/pricing`, `/sig
 
 ## Design
 
-- **Principle:** *defense in depth, with one source of truth for identity.* The proxy is a fast, optimistic gate that keeps signed-out visitors off app pages; it's a convenience and can be wrong (a path it forgets, a server action called by id). The real check is `requireUserId()` at every entry point, and the check script makes "every entry point" something the build proves instead of something we remember. Clerk owns who the user is; AdMuse only ever holds the id.
+- **Principle:** *defense in depth, with one source of truth for identity.* The proxy is a fast, optimistic gate that keeps signed-out visitors off app pages; it's a convenience and can be wrong (a path it forgets, a server action called by id). The real check is `requireUserId()` at every entry point, and the check script makes "every entry point" something the build proves instead of something we remember. Clerk owns who the user is; AdSpark only ever holds the id.
 - **Data:** none. No tables, no migration. `lib/data/sample/store.ts` takes the viewer's id (sample-only).
 - **Flow, signed-out visitor opens `/c/chat_perfume`:**
   1. `proxy.ts`: `clerkMiddleware` reads the session cookie, verifies it locally [no network call in the common case; Clerk refreshes keys occasionally]. Not on the allow-list and not signed in → 307 to `/sign-in?redirect_url=…`.
@@ -93,7 +93,7 @@ A visitor who isn't signed in and opens any AdMuse page except `/pricing`, `/sig
 - **Photo column:** the photo fills the column with a 12 px inset from the brackets, `rounded-media`, `object-cover`, about 650 × 820. Top right, inset 28 px: a glass card, `rounded-panel`, `border border-cream/60`, `bg-mint-soft/70`, `backdrop-blur-glow`, padding 28 × 24, display `text-lead` ink, max width 13rem, with an 80 × 4 px teal bar `rounded-full` under the text. Copy: sign-up "Turn products into stunning ads"; sign-in "Turn your products into stunning ads with AI".
 - **Form column:** content max width 35rem, left-aligned, vertically centred. Behind it, decorative and `aria-hidden`: one large thin circle (`border-line-soft`, about 520 px across, partly off the column) and one 1 px diagonal hairline, as drawn.
   - Tag: `Tag tone="mint"` "SIGN UP" / "SIGN IN".
-  - Headline: display bold, proposed token `text-display` (64 px / 1.05), `tracking-display`, mt-6. Sign-up "Create your AdMuse account"; sign-in "Continue with AdMuse".
+  - Headline: display bold, proposed token `text-display` (64 px / 1.05), `tracking-display`, mt-6. Sign-up "Create your AdSpark account"; sign-in "Continue with AdSpark".
   - Subtitle: display medium, proposed token `text-lead` (20 px / 1.4), `text-ink-muted`, mt-3. Sign-up "Start creating polished product ads in minutes."; sign-in "Sign in to create, edit, and generate product ads with AI."
   - Clerk form, mt-8. Its elements:
     - inputs: `h-12 max-h-none rounded-full border-line bg-cream px-6 text-body`, placeholder `text-ink-muted`, teal focus ring (`focusRing`), `aria-invalid` red border; vertical gap 16. First and last name share a row.
@@ -165,14 +165,14 @@ Everything else maps to existing tokens: colors cream, ink, ink-muted, mint, min
 - `curl -sI` signed out: `/`, `/c/chat_perfume`, `/design-system` → 307 to `/sign-in?redirect_url=…`; `/pricing` → 404, no redirect; `/sign-in`, `/sign-up` → 200.
 - **The principle (the gate is optimistic):** locally and uncommitted, add `/` to the proxy allow-list, `curl -s /` signed out: the body carries the sign-in redirect and contains none of the sample chat titles ("Perfume Campaign"…). Revert, `git diff` clean.
 - **The check script bites:** a throwaway `app/_probe/actions.ts` with `"use server"` and an exported action that skips `requireUserId()` → `check:auth` fails naming it; delete it.
-- Browser (headless Chrome, chrome-devtools CLI): one test user created with `npx -y clerk@latest users create --email admuse+clerk_test@example.com` and a random password (verification code 424242). Sign in → studio with sample chats and the account menu at the bottom of the sidebar at 1440; in the header at 390; Sign out → `/sign-in`. `/c/chat_other` and `/c/does-not-exist` bodies compared.
+- Browser (headless Chrome, chrome-devtools CLI): one test user created with `npx -y clerk@latest users create --email adspark+clerk_test@example.com` and a random password (verification code 424242). Sign in → studio with sample chats and the account menu at the bottom of the sidebar at 1440; in the header at 390; Sign out → `/sign-in`. `/c/chat_other` and `/c/does-not-exist` bodies compared.
 - Google: the button starts Clerk's OAuth redirect (the URL leaves for `accounts.google.com`). Finishing it needs a real Google account, so you do that one (Test it yourself).
 - Clerk: the test user listed by `npx -y clerk@latest users list`.
 - Screenshots at 1440 px and 390 px of `/sign-in`, `/sign-up`, `/` (signed in), side by side with the designs, with the difference list.
 
 ## Risks and open questions
 
-- **Terms checkbox needs real Terms and Privacy URLs.** Clerk's consent setting links to your pages, and AdMuse has none (v1 has five screens). I won't point it at made-up pages. Until you give me two URLs, sign-up has no consent checkbox. With them, it's one setting (`config patch`) plus `termsPageUrl`/`privacyPageUrl`.
+- **Terms checkbox needs real Terms and Privacy URLs.** Clerk's consent setting links to your pages, and AdSpark has none (v1 has five screens). I won't point it at made-up pages. Until you give me two URLs, sign-up has no consent checkbox. With them, it's one setting (`config patch`) plus `termsPageUrl`/`privacyPageUrl`.
 - **Known differences from the design (Clerk's components):**
   - no icons inside the fields (Clerk's inputs take no adornments);
   - the button reads Clerk's "Continue", not "Sign In"/"Create account": Clerk's `formButtonPrimary` text is shared by both flows (I'll check the installed localization keys for a per-flow one);
@@ -190,7 +190,7 @@ Everything else maps to existing tokens: colors cream, ink, ink-muted, mint, min
 Shipped as planned, in three commits (`22cd72f` plan, `59f1eec` steps 1–6, `42b51f4` design fixes). Steps 3–6 went into one commit, not one each: `git add -A` picked them up together.
 
 **What shipped**
-- `@clerk/nextjs@7.10.10`. Keyless dev app from `clerk init`, claimed by the user, renamed "AdMuse" (Platform API `PATCH /platform/applications/{id}`; it shows in verification emails). First and last name made required with `clerk config patch` (dry run first). Email + password and Google were already on.
+- `@clerk/nextjs@7.10.10`. Keyless dev app from `clerk init`, claimed by the user, renamed "AdSpark" (Platform API `PATCH /platform/applications/{id}`; it shows in verification emails). First and last name made required with `clerk config patch` (dry run first). Email + password and Google were already on.
 - `proxy.ts`: an allow-list with a private default. `requireUserId()` = `(await auth.protect()).userId`. The sample chats follow the viewer; `chat_other` stays someone else's.
 - `/sign-in` and `/sign-up` in `app/(auth)/`, Clerk's components inside `AuthShell`. `AppHeader variant="public"`. `AccountMenu` (Clerk `UserButton`): sidebar from 1280 px, header below.
 - `npm run check:auth`, also run as `prebuild`, so `npm run build` fails when an action forgets the check. That's what the Goal promised; the Steps had only listed the script.
@@ -209,7 +209,7 @@ Shipped as planned, in three commits (`22cd72f` plan, `59f1eec` steps 1–6, `42
   - production build: 200 with `NEXT_REDIRECT` to sign-in, 0 chat titles in the body;
   - the stale dev server: the chat list *was* in the body. It was still running the old placeholder that returned the sample user for everyone. A stale process is a real way to run old auth code.
 - `check:auth` on a throwaway `"use server"` file: `forgetsTheCheck` named, exit 1; `checksFirst` passes. File deleted.
-- Browser as `admuse+clerk_test@example.com` (Ada Muse):
+- Browser as `adspark+clerk_test@example.com` (Ada Muse):
   - the sign-in flow returns to `/c/chat_perfume`;
   - the menu is in the sidebar at 1440 (header trigger width 0) and in the header at 390 (40 px, sidebar 0);
   - Manage account / Sign out → `/sign-in`, then `/c/chat_perfume` redirects again;
@@ -232,7 +232,7 @@ Every candidate bottle closer to the design carried a brand name.
 
 **Not caused by this plan:** two sample chat thumbnails showed as broken once under `next start`; both URLs return 200 directly (a passing optimizer hiccup).
 
-**One prompt that would have done this in one pass:** "Add Clerk from the designs with `<SignIn />`/`<SignUp />` inside our own frame and headline, themed with token variables on the provider and element classes per component. Hide Clerk's header only on the start step. Gate with a proxy allow-list, make `requireUserId()` `auth.protect()`, and enforce it with a check script run as `prebuild`. Put `UserButton` in the sidebar from 1280 px and in the header below. Verify on a fresh `next build && next start`, never on a dev server older than the change."
+**One prompt that would have done this in one pass:** "Add Clerk from the designs with `<SignIn />`/`<SignUp />` inside our own frame and headline, themed with token variables on the provider and element classes per component. Hide Clerk's header only on the start step. Gate with a proxy allow-list, make `requireUserId()` `auth.protect()`, and enforce it with a check script run as `prebuild`. Put `UserButton` in the sidebar from 1280 px and in the header below `xl`. Verify on a fresh `next build && next start`, never on a dev server older than the change."
 
 ## What we learned
 

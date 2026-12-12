@@ -7,7 +7,7 @@ import { DeletePanel } from "@/components/profile/delete-panel";
 import { PanelSkeleton } from "@/components/profile/plan-panel";
 import { ProfileFrame } from "@/components/profile/profile-frame";
 
-export const metadata: Metadata = { title: "Account Settings · AdMuse" };
+export const metadata: Metadata = { title: "Account Settings · AdSpark" };
 
 /**
  * `/profile/settings/…` (plan 13): Clerk's own account screens (name, photo, email,

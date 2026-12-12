@@ -45,9 +45,9 @@ Anyone, signed in or not, opens `/pricing` and sees two plan cards beside a "Cho
 
   ```ts
   export const PLANS = {
-    free: { name: "Free", priceUsd: 0, blurb: "Try AdMuse and create stunning ads.",
+    free: { name: "Free", priceUsd: 0, blurb: "Try AdSpark and create stunning ads.",
             generationsPerMonth: 10, maxVariations: 2, hdDownload: false, fullHistory: false },
-    pro:  { name: "Pro", priceUsd: 19, blurb: "Unlock the full power of AdMuse for creators and businesses.",
+    pro:  { name: "Pro", priceUsd: 19, blurb: "Unlock the full power of AdSpark for creators and businesses.",
             generationsPerMonth: 200, maxVariations: 4, hdDownload: true, fullHistory: true },
   } as const satisfies Record<PlanKey, Plan>;
   export function planLines(plan: Plan): PlanLine[]   // [{ strong: "10", rest: " generations / month" }, …]
@@ -81,7 +81,7 @@ Header as today (see Decisions), then `main` with `mt-12` and `lg:mx-8`, like `A
   - Bullets: a `ul` with `space-y-4 text-lg`. Each item is a lucide `Check` (size-6, stroke 2.5) followed by text whose number is `font-semibold`.
   - Button pinned to the bottom (`mt-auto pt-10`), full width, `size="xl"`. Free uses `secondary`, label "Get Started". Pro uses `action` (yellow), label "Upgrade to Pro", with `ArrowRight` at the right edge (`justify-between`, with a spacer on the left so the label stays centred).
   - The Pro card is `relative overflow-hidden` and has a mint-to-teal `Glow` diagonally in its top-right corner.
-- **Footer row** below the frame, `mt-6`: `Barcode value="ADMUSE-PRICING-2026" size="h-6 w-40"` on the left. On the right, "ADMUSE / PRICING" in `font-display text-sm uppercase tracking-label text-ink-muted`, then three `size-3 rounded-check bg-ink-muted` squares.
+- **Footer row** below the frame, `mt-6`: `Barcode value="ADSPARK-PRICING-2026" size="h-6 w-40"` on the left. On the right, "ADSPARK / PRICING" in `font-display text-sm uppercase tracking-label text-ink-muted`, then three `size-3 rounded-check bg-ink-muted` squares.
 
 ### Phone and tablet (derived; the design is desktop only)
 
@@ -99,7 +99,7 @@ Header as today (see Decisions), then `main` with `mt-12` and `lg:mx-8`, like `A
 - [x] 1. `lib/plans.ts` with `PLANS`, `PlanKey`, `Plan` and `planLines()`; `lib/plans.test.mjs` (Pro's numbers are at least Free's, both `maxVariations` are within 1–4 as `createChat` allows, and the lines read "10 generations / month" and so on), added to `npm test`. Pick the placeholder photo in `components/pricing/photo.ts`. (check: `npm test`; `curl -sI` on the photo URL → 200; look at it)
 - [x] 2. `lib/data/usage.ts` reads `PLANS.free` and drops `FREE_PLAN_PLACEHOLDER`. (check: `npm run typecheck`; `grep -r FREE_PLAN_PLACEHOLDER` finds nothing; the studio pill still says 10)
 - [x] 3. `SiteHeader` `accountMenu` prop. (check: studio unchanged at 1440; the menu is visible on a page that passes `"always"`)
-- [x] 4. `components/pricing/` (`plan-card.tsx`, `plan-action.tsx`, `pricing-header.tsx`) and `app/pricing/page.tsx` with metadata "Pricing · AdMuse". (check: `npm run build`; `curl -s /pricing` signed out → 200 with "$19" and "200")
+- [x] 4. `components/pricing/` (`plan-card.tsx`, `plan-action.tsx`, `pricing-header.tsx`) and `app/pricing/page.tsx` with metadata "Pricing · AdSpark". (check: `npm run build`; `curl -s /pricing` signed out → 200 with "$19" and "200")
 - [x] 5. Screenshots at 1440 and 390, signed out and signed in (sign-in ticket); compare with the design, fix, repeat. (check: the list of differences below is all that's left)
 - [x] 6. Close-out: Result, What we learned, index, proposed AGENTS.md lines.
 

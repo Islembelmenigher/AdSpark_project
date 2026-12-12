@@ -99,7 +99,7 @@ export function PreviewPanel({
         </div>
         {/* In the panel's right margin, as in the design, so the image keeps the full width. */}
         <Barcode
-          value="ADMUSE-PREVIEW-0426"
+          value="ADSPARK-PREVIEW-0426"
           orientation="vertical"
           size="h-52 w-2"
           className="absolute -right-2.5 top-14 hidden md:block"

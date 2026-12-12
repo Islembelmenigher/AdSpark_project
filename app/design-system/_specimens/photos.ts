@@ -1,6 +1,6 @@
 /**
  * PLACEHOLDER photos from Unsplash (free licence) for the design-system page only.
- * Replace with real AdMuse imagery when we have it. Host allowed in next.config.ts.
+ * Replace with real AdSpark imagery when we have it. Host allowed in next.config.ts.
  */
 const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}`;
 

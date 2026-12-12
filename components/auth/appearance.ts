@@ -55,7 +55,7 @@ export const userProfileAppearance = {
   },
 } satisfies UserProfileAppearance;
 
-/** Clerk's words in AdMuse's (plan 19): an organization is a "team" in Clerk's own modals. */
+/** Clerk's words in AdSpark's (plan 19): an organization is a "team" in Clerk's own modals. */
 export const providerLocalization = {
   organizationSwitcher: {
     personalWorkspace: "Personal",

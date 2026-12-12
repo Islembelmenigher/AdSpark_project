@@ -21,7 +21,7 @@ A signed-in user opens their account from the avatar menu and lands on **My Prof
 ## Decisions
 
 - **Three sub-pages** *(user's choice)*: `/profile` (the design), `/profile/billing`, `/profile/settings/…`. One shared layout draws the left column, so the menu is on all three.
-- **Photos come from Clerk** *(user's choice)*: the small avatar and the big "ADMUSE CREATIVE PROFILE" card both show the user's Clerk photo (`imageUrl`). With no uploaded photo (`hasImage` false), the card shows a **stock Unsplash portrait, marked as a PLACEHOLDER** in `components/profile/photo.ts`, and the small avatar shows Clerk's generated avatar. Host `img.clerk.com` is added to `next.config.ts`.
+- **Photos come from Clerk** *(user's choice)*: the small avatar and the big "ADSPARK CREATIVE PROFILE" card both show the user's Clerk photo (`imageUrl`). With no uploaded photo (`hasImage` false), the card shows a **stock Unsplash portrait, marked as a PLACEHOLDER** in `components/profile/photo.ts`, and the small avatar shows Clerk's generated avatar. Host `img.clerk.com` is added to `next.config.ts`.
 - **Navbar follows the design** *(user's choice)*: the Profile link leaves the header (Studio and Pricing remain), and the account menu (Clerk's `UserButton`) gets a **Profile** item first, linking to `/profile`. On profile pages no nav link is active, and the account menu shows at every width (there's no sidebar).
 - **Edit Profile, the avatar's pencil and Change (password)** go to Clerk's screens at `/profile/settings` and `/profile/settings/security`. We never copy name, email or photo into our database (AGENTS.md: Clerk owns identity).
 - **"Remaining generations" shows a number, not ∞.** Both plans have a limit, so ∞ would claim something untrue (AGENTS.md: never invent). Its icon is lucide `Gauge` instead of `Infinity`.
@@ -52,16 +52,16 @@ A signed-in user opens their account from the avatar menu and lands on **My Prof
   [ header: logo · STUDIO · PRICING ·········· usage pill · bell · avatar ▾ ]
   ┌ CornerFrame ───────┐  ┌ CornerFrame ────────────────────────────────┐
   │ [portrait card]    │  │ MY PROFILE (h1) · subtitle  glow, barcode ↕ │
-  │  ADMUSE / CREATIVE │  │ [avatar✎] Name · email · 📅 Member since    │
+  │  ADSPARK / CREATIVE │  │ [avatar✎] Name · email · 📅 Member since    │
   │  / PROFILE  ▮▮logo │  │                            [✎ Edit Profile] │
   │ (Profile)  yellow  │  │ ┌ plan panel ─────────────────────────────┐ │
   │ (Plan & Billing)   │  │ │ ⚡PRO / Your current plan │ 📅 Next billing│ │
   │ (Account Settings) │  │ │ date / Oct 27, 2027 │ [Manage Plan →]   │ │
   │                    │  │ └─────────────────────────────────────────┘ │
   │ (Sign Out)         │  │ ┌ usage ─ Usage · 428 used · 172 left ────┐ │
-  │ ▮▮▮ barcode        │  │ ACCOUNT (h2) ┌ Email / Password [Change] /│ │
-  └────────────────────┘  │              │ Connected [G Google]       │ │
-                          └─────────────────────────────────────────────┘
+  │ ACCOUNT (h2) ┌ Email / Password [Change] /│ │
+  └────────────────────┘              │ Connected [G Google]       │ │
+                                      └─────────────────────────────────────────────┘
   ```
   Token map:
   - Page: background `cream`, `ink` type.
@@ -164,7 +164,7 @@ A signed-in user opens their account from the avatar menu and lands on **My Prof
 ## Result
 
 Shipped:
-- `/profile` drawn from the design, plus `/profile/billing` (plan panel, usage, monthly history) and `/profile/settings/…` (Clerk's `UserProfile` with path routing, themed, its delete section hidden, plus our Delete account).
+- `/profile` drawn from the design, plus `/profile/billing` (plan panel, usage, monthly history) and `/profile/settings/…` (Clerk UserProfile, path routing inside Suspense, its delete section hidden, plus our Delete account).
 - Profile left the navbar for the account menu.
 - Delete account runs tombstone → files → rows → Clerk user from `lib/account/delete.ts`.
 

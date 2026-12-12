@@ -27,7 +27,7 @@ function barsFor(value: string): { bars: Bar[]; length: number } {
 
 /** A decorative barcode. Not scannable; purely ornament. */
 export function Barcode({
-  value = "ADMUSE-DESIGN-SYSTEM-2026",
+  value = "ADSPARK-DESIGN-SYSTEM-2026",
   orientation = "horizontal",
   size,
   className,

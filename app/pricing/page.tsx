@@ -12,7 +12,7 @@ import { Glow } from "@/components/ui/glow";
 import { Tag } from "@/components/ui/tag";
 import { PRICED_PLANS } from "@/lib/plans";
 
-export const metadata: Metadata = { title: "Pricing · AdMuse" };
+export const metadata: Metadata = { title: "Pricing · AdSpark" };
 
 /**
  * `/pricing` (plan 11): public, on the proxy's allow-list. Everything but the header
@@ -80,9 +80,9 @@ export default function PricingPage() {
       </main>
 
       <footer className="flex items-center justify-between gap-4 px-2 lg:mx-8">
-        <Barcode value="ADMUSE-PRICING-2026" size="h-6 w-40" />
+        <Barcode value="ADSPARK-PRICING-2026" size="h-6 w-40" />
         <p className="flex items-center gap-3 font-display text-sm uppercase tracking-label text-ink-muted">
-          AdMuse / Pricing
+          AdSpark / Pricing
           <span aria-hidden className="hidden gap-1.5 sm:flex">
             {[0, 1, 2].map((square) => (
               <span key={square} className="size-3 rounded-check bg-ink-muted" />

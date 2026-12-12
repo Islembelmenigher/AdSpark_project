@@ -10,7 +10,7 @@ Status: done
 
 `/sign-in` and `/sign-up` look exactly like the two designs, field for field:
 - **Sign-up:** Full name, Email address, Password and Confirm password, each with its icon. Then a required "I agree to the Terms of Service and Privacy Policy" checkbox, a black "Create account" button, OR, "Continue with Google", and "Already have an account? Sign in".
-- **Sign-in:** Email address and Password on one screen, Remember me, Forgot password?, a black "Sign In" button, OR, Google, and "New to AdMuse? Sign up".
+- **Sign-in:** Email address and Password on one screen, Remember me, Forgot password?, a black "Sign In" button, OR, Google, and "New to AdSpark? Sign up".
 - **Header:** the designs' new logo mark and the bell.
 
 Clerk still owns identity: the forms are ours, built on Clerk's `useSignIn`/`useSignUp` hooks. The steps the designs don't draw (email code after sign-up, new-device code, password reset) use the same frame and components.
@@ -27,7 +27,7 @@ Clerk still owns identity: the forms are ours, built on Clerk's `useSignIn`/`use
 
 - **Custom forms on Clerk's hooks replace `<SignIn />`/`<SignUp />`.** Plan 03 chose prebuilt; you now want the design exactly, and only our own markup can draw it. Trade-off: we now own each step's UI, errors and edge cases (codes, reset, SSO callback). Clerk still verifies credentials, sends codes, runs bot protection and holds sessions.
 - **Remember me** *(user's choice)*: checked by default.
-  - Unchecked: we set a browser-session cookie (`admuse_session=1`, no expiry, so the browser drops it on close) and a `localStorage` flag. A tiny client component in the signed-in layout signs the user out when the flag is set and the cookie is gone.
+  - Unchecked: we set a browser-session cookie (`adspark_session=1`, no expiry, so the browser drops it on close) and a `localStorage` flag. A tiny client component in the signed-in layout signs the user out when the flag is set and the cookie is gone.
   - Checked: both are cleared.
   - It applies to Google too: it's set before the redirect.
   - It's a convenience, not a security control: the Clerk session stays valid until that client code runs. Browsers that restore sessions on restart keep the cookie.
@@ -77,7 +77,7 @@ Clerk still owns identity: the forms are ours, built on Clerk's `useSignIn`/`use
   1. [network call] `signIn.password({ identifier, password })`, after setting or clearing the Remember me marker.
   2. `complete` → `finalize()`.
   3. `needs_client_trust` with `email_code` → `mfa.sendEmailCode()` → code step → `mfa.verifyEmailCode()` → `finalize()`.
-  4. Any other second factor → the error line "This account needs a sign-in step AdMuse doesn't support yet."
+  4. Any other second factor → the error line "This account needs a sign-in step AdSpark doesn't support yet."
 - **Flow, Forgot password?:**
   1. The email field must be filled.
   2. [network call] `signIn.create({ identifier })` → `resetPasswordEmailCode.sendCode()`.
@@ -103,7 +103,7 @@ Clerk still owns identity: the forms are ours, built on Clerk's `useSignIn`/`use
 
 **Header (signed out)**
 - The existing frame, `h-18`.
-- Logo: new mark (65 × 29, `teal-bright`) + "AdMuse" display bold `text-logo`, 16 px apart.
+- Logo: new mark (65 × 29, `teal-bright`) + "AdSpark" display bold `text-logo`, 16 px apart.
 - Links: lucide `Box`, `Tag` at 24 px; "STUDIO", "PRICING" in display `text-nav` uppercase; links 64 px apart.
 - Bell: lucide `Bell` 28 px, stroke 1.75, at the right.
 
@@ -200,7 +200,7 @@ Clerk still owns identity: the forms are ours, built on Clerk's `useSignIn`/`use
 - WHEN a visitor signs in on a new device THE APP SHALL ask for the email code in the same frame and then sign them in.
 - WHEN a visitor chooses Forgot password? with an email filled in THE APP SHALL send a reset code and let them set a new password.
 - WHEN Remember me was unchecked and the browser session ends THE APP SHALL sign the user out on their next visit.
-- WHEN `redirect_url` is not on AdMuse's origin THE APP SHALL go to `/` after sign-in.
+- WHEN `redirect_url` is not on AdSpark's origin THE APP SHALL go to `/` after sign-in.
 - WHEN a signed-in visitor opens `/sign-in` or `/sign-up` THE APP SHALL send them to `/`.
 - THE pages SHALL NOT scroll sideways at 390 px.
 
@@ -208,10 +208,10 @@ Clerk still owns identity: the forms are ours, built on Clerk's `useSignIn`/`use
 
 - lint, typecheck, build (with `check:auth`), `node --test lib/validation.test.mjs`, `clerk doctor`.
 - Browser on a fresh production build (never the old dev server, plan 03):
-  - sign-up `admuse+clerk_test+2@example.com` with code 424242;
+  - sign-up `adspark+clerk_test+2@example.com` with code 424242;
   - sign-in with the plan 03 test user through the new-device code;
   - Forgot password with code 424242;
-  - Remember me off, then delete `admuse_session` with DevTools, reload → `/sign-in`;
+  - Remember me off, then delete `adspark_session` with DevTools, reload → `/sign-in`;
   - Google button → `accounts.google.com`.
 - `clerk users list`: the new user has first and last name and `legal_accepted_at`.
 - curl: plan 03's matrix, plus `/sign-in` while signed in → 307 `/`.
@@ -265,7 +265,7 @@ Shipped as planned, in four commits:
 - ✅ Sign-in through the redirect returns to `/c/chat_perfume`.
 - ✅ Remember me: off, then the cookie deleted and a reload → `/sign-in`. On, the same → stays at `/`.
 - ✅ `redirect_url=https://example.com/` → `/`. A signed-in visit to `/sign-in` → `/`.
-- ✅ Forgot password: an empty email says "Enter your email address first."; then code 424242 and a new password → signed in. The test user's password is now in `/tmp/admuse-test-pw`.
+- ✅ Forgot password: an empty email says "Enter your email address first."; then code 424242 and a new password → signed in. The test user's password is now in `/tmp/adspark-test-pw`.
 - ✅ New device (isolated context): "Check your email" step, code 424242 → `/`.
 - ✅ 390 px: `scrollWidth` 390 on both pages. The studio is unchanged apart from the logo.
 - ❌ **Email sign-up end to end:** Clerk Protect showed its Cloudflare "Verify you are human" check in the headless browser. Ticking it from automation was refused, and rightly so: it's a bot check. The request reached Clerk (`POST /v1/client/sign_ups` 200). The code step and finish are the same calls as sign-in's, but this path is unproven until a human or a Clerk testing token runs it.

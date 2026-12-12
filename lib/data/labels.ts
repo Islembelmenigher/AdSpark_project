@@ -85,7 +85,7 @@ const SLUG_MAX = 50;
 
 /**
  * A chat title as a file-name part: lowercase ASCII letters, digits and hyphens, accents
- * folded ("Café" → "cafe"), cut at a word boundary within 50 characters. "admuse" when
+ * folded ("Café" → "cafe"), cut at a word boundary within 50 characters. "adspark" when
  * nothing is left.
  */
 export function slug(title: string): string {
@@ -96,10 +96,10 @@ export function slug(title: string): string {
     .replace(/ß/g, "ss")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
-  if (words.length <= SLUG_MAX) return words || "admuse";
+  if (words.length <= SLUG_MAX) return words || "adspark";
   const cut = words.slice(0, SLUG_MAX + 1);
   const hyphen = cut.lastIndexOf("-");
-  return (hyphen > 0 ? cut.slice(0, hyphen) : words.slice(0, SLUG_MAX)) || "admuse";
+  return (hyphen > 0 ? cut.slice(0, hyphen) : words.slice(0, SLUG_MAX)) || "adspark";
 }
 
 /**

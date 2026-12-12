@@ -142,7 +142,7 @@ export function NewChat({ usage }: { usage: Usage }) {
         setNotice(result.error);
       } catch (error) {
         console.error("[generate]", error);
-        setNotice("Couldn't reach AdMuse. Try again.");
+        setNotice("Couldn't reach AdSpark. Try again.");
       }
     });
   }
@@ -215,7 +215,7 @@ export function NewChat({ usage }: { usage: Usage }) {
           <ImageIcon aria-hidden className="size-8 text-ink-muted" strokeWidth={1.5} />
           <p className="font-display text-sm text-ink-muted">Your ads show up here.</p>
         </div>
-        <Barcode value="ADMUSE-PREVIEW-0426" orientation="vertical" size="h-52 w-2" className="shrink-0" />
+        <Barcode value="ADSPARK-PREVIEW-0426" orientation="vertical" size="h-52 w-2" className="shrink-0" />
       </StudioPanel>
     </div>
   );

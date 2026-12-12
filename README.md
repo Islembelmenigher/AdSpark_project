@@ -12,7 +12,7 @@
 <img src="https://img.shields.io/badge/-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
   </div>
 
-  <h3 align="center">AdMuse | AI Ad Studio</h3>
+  <h3 align="center">AdSpark | AI Ad Studio</h3>
 </div>
 
 ## 📋 <a name="table">Table of Contents</a>
@@ -24,23 +24,23 @@
 
 ## <a name="introduction">✨ Introduction</a>
 
-AdMuse is an AI ad studio that turns ordinary product photos into professional advertisements. Upload a product image, describe the ad you want, and get up to four different concepts back. Then refine them by chatting: change the background, adjust the lighting, remove unwanted objects and add a headline, with every edit saved as a new version.
+AdSpark is an AI ad studio that turns ordinary product photos into professional advertisements. Upload a product image, describe the ad you want, and get up to four different concepts back. Then refine them by chatting: change the background, adjust the lighting, remove unwanted objects and add a headline, with every edit saved as a new version.
 
 Around the image workflow, the project covers accounts, teams, Free, Pro and Team plans with real checkout, and a credit system that never double charges, along with the system design decisions behind each part.
 
 ## <a name="tech-stack">⚙️ Tech Stack</a>
 
-- **[Next.js](https://nextjs.org/)** is a React framework for building full-stack web applications with routing, server rendering and API endpoints in a single project. It powers the AdMuse interface and the server-side logic behind generation and credits.
+- **[Next.js](https://nextjs.org/)** is a React framework for building full-stack web applications with routing, server rendering and API endpoints in a single project. It powers the AdSpark interface and the server-side logic behind generation and credits.
 
-- **[Cloudinary](https://cloudinary.com/)** is a media platform for storing, transforming, optimizing and delivering images at scale. In AdMuse it handles uploads, AI generation, every edit and resize, and fast delivery of the results.
+- **[Cloudinary](https://cloudinary.com/)** is a media platform for storing, transforming, optimizing and delivering images at scale. In AdSpark it handles uploads, AI generation, every edit and resize, and fast delivery of the results.
 
-- **[Clerk](https://clerk.com/)** is an authentication and user management platform with prebuilt UI components. In AdMuse it handles sign-in, teams where people invite each other, and subscription billing for the Free, Pro and Team plans.
+- **[Clerk](https://clerk.com/)** is an authentication and user management platform with prebuilt UI components. In AdSpark it handles sign-in, teams where people invite each other, and subscription billing for the Free, Pro and Team plans.
 
-- **[Prisma](https://www.prisma.io/)** is a TypeScript ORM that gives type-safe access to a database through a generated client. In AdMuse it connects to Prisma Postgres to store chats, images and credits, with a database that enforces your rules.
+- **[Prisma](https://www.prisma.io/)** is a TypeScript ORM that gives type-safe access to a database through a generated client. In AdSpark it connects to Prisma Postgres to store chats, images and credits, with a database that enforces your rules.
 
-- **[Tailwind CSS](https://tailwindcss.com/)** is a utility-first CSS framework for styling interfaces directly in markup. It is used to style the AdMuse interface.
+- **[Tailwind CSS](https://tailwindcss.com/)** is a utility-first CSS framework for styling interfaces directly in markup. It is used to style the AdSpark interface.
 
-- **[TypeScript](https://www.typescriptlang.org/)** is a typed superset of JavaScript that catches errors at compile time. It types the whole AdMuse codebase.
+- **[TypeScript](https://www.typescriptlang.org/)** is a typed superset of JavaScript that catches errors at compile time. It types the whole AdSpark codebase.
 
 ## <a name="features">🔋 Features</a>
 

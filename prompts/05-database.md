@@ -8,7 +8,7 @@ Status: done
 
 ## Goal
 
-AdMuse has a real Postgres database holding the six tables in `docs/data-model.md`, created by one committed migration `init`. The studio's sidebar, chat pages and usage pill read from it, and every read is filtered by the signed-in user's id. After `npx prisma db seed`, the account named by `SEED_USER_ID` sees the same five sample chats as today, now stored as rows. A second account sees none of them, and opening one of their URLs gives the same 404 as a missing chat.
+AdSpark has a real Postgres database holding the six tables in `docs/data-model.md`, created by one committed migration `init`. The studio's sidebar, chat pages and usage pill read from it, and every read is filtered by the signed-in user's id. After `npx prisma db seed`, the account named by `SEED_USER_ID` sees the same five sample chats as today, now stored as rows. A second account sees none of them, and opening one of their URLs gives the same 404 as a missing chat.
 
 ## Out of scope
 
@@ -39,7 +39,7 @@ AdMuse has a real Postgres database holding the six tables in `docs/data-model.m
 
 - Read: `docs/data-model.md` (all), `AGENTS.md`, `lib/data/{types,chats,usage}.ts`, `lib/data/sample/{store,photos}.ts`, `lib/auth.ts`, `lib/validation.ts`, `app/(app)/(studio)/{layout,page,error}.tsx`, `app/(app)/(studio)/c/[chatId]/page.tsx`, `components/studio/chat-studio.tsx` (how ad ids are used), `next.config.ts`, `package.json`, `.env.example`.
 - Skills: `prisma-cli` (loaded); `prisma-client-api` and `prisma-postgres-setup` load at build time.
-- Probe: Prisma 7.10.1 in `/tmp/admuse-schema-probe`, `prisma validate`, `migrate diff --from-empty --script` and `db execute` against `prisma dev`. The database was then removed.
+- Probe: Prisma 7.10.1 in `/tmp/adspark-schema-probe`, `prisma validate`, `migrate diff --from-empty --script` and `db execute` against `prisma dev`. The database was then removed.
 - Docs to read at build time: Prisma 7's Next.js guide (driver adapter, `globalThis` singleton), `partialIndexes` preview, `migrate dev --create-only`, `db seed` config, PostgreSQL docs on `MATCH SIMPLE` foreign keys and `NO ACTION` timing.
 - Builds on plan 02 (the `lib/data/` contract) and plan 03 (`requireUserId()`).
 

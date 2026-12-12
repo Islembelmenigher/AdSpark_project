@@ -10,7 +10,7 @@ import { PanelSkeleton, PlanPanel } from "@/components/profile/plan-panel";
 import { ProfileFrame } from "@/components/profile/profile-frame";
 import { UsagePanel } from "@/components/profile/usage-panel";
 
-export const metadata: Metadata = { title: "Profile · AdMuse" };
+export const metadata: Metadata = { title: "Profile · AdSpark" };
 
 /**
  * `/profile` (plan 13), drawn from the profile design. Each part reads its own data
@@ -25,7 +25,7 @@ export default function ProfilePage() {
         <p className="mt-2 text-lg">Manage your account and subscription</p>
         <Glow tone="mint" className="-top-4 right-32 hidden h-48 w-6 rotate-45 md:block" />
         <Barcode
-          value="ADMUSE-PROFILE"
+          value="ADSPARK-PROFILE"
           orientation="vertical"
           size="h-40 w-3"
           className="absolute -top-2 right-0 hidden md:block"

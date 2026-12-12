@@ -21,7 +21,7 @@ const VISION_TIMEOUT_MS = 20_000;
 const ADMIN_TIMEOUT_MS = 10_000;
 
 /** The context key on an upload that holds its insight (JSON, `{"v":1,…}`). */
-export const INSIGHT_CONTEXT_KEY = "admuse_insight";
+export const INSIGHT_CONTEXT_KEY = "adspark_insight";
 const INSIGHT_VERSION = 1;
 
 /** What we ask for. Versioned with `INSIGHT_VERSION`: a change of wording is a new version. */

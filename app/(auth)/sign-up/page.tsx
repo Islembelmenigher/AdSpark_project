@@ -3,7 +3,7 @@ import { AuthShell } from "@/components/auth/auth-shell";
 import { authPhotos } from "@/components/auth/photos";
 import { SignUpForm } from "@/components/auth/sign-up-form";
 
-export const metadata: Metadata = { title: "Sign up · AdMuse" };
+export const metadata: Metadata = { title: "Sign up · AdSpark" };
 
 /** `/sign-up`: our form on Clerk's `useSignUp`, drawn as the design (plan 04). */
 export default function SignUpPage() {

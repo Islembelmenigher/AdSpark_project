@@ -19,7 +19,7 @@ A developer opens `/` and sees a new-chat studio: a sidebar of recent chats, a c
 - **Chat rename and delete.** The design's "…" menu is left out until those exist. *(user's choice)*
 - **Notifications.** The design's bell and its yellow dot have no data source in v1, so they're left out.
 - **Headlines, HD download, and 16:9 generative fill as a paid job.** In this plan 16:9 is a plain crop, like 1:1 and 4:5. The later plan adds the fill job and its cost of 1.
-- **LLM chat.** The design's assistant asks "Prefer any specific style or mood?". AdMuse has no language model. Assistant messages are status text built from the ads' statuses, so the sample conversations show no invented AI replies.
+- **LLM chat.** The design's assistant asks "Prefer any specific style or mood?". AdSpark has no language model. Assistant messages are status text built from the ads' statuses, so the sample conversations show no invented AI replies.
 - Pricing and Profile pages. The header links to them still 404.
 
 ## Decisions
@@ -28,7 +28,7 @@ A developer opens `/` and sees a new-chat studio: a sidebar of recent chats, a c
 - **Generate, Send and Retry validate, then say so** *(user's choice)*. The prompt must be 1–500 characters. The photo must be JPG, PNG or WebP and at most 10 MB. An invalid field shows its error under it. Valid input shows the notice above in a `role="status"` line. No fake jobs.
 - **AppHeader's active link becomes a mint pill with a trailing arrow** *(user's choice)*. Inactive links keep their icon and label. The change is in `components/ui/app-header.tsx`, so `/design-system` updates too.
 - **No "…" chat menu** *(user's choice)*.
-- **Header usage pill instead of "240 CREDITS".** It's a mint `Tag` with a zap icon: "3 GENERATIONS LEFT" on desktop, "3 LEFT" on phones. Because: the design's number is invented, and AdMuse's unit is a *generation* with a monthly limit. The number comes from `getUsage(userId)`.
+- **Header usage pill instead of "240 CREDITS".** It's a mint `Tag` with a zap icon: "3 GENERATIONS LEFT" on desktop, "3 LEFT" on phones. Because: the design's number is invented, and AdSpark's unit is a *generation* with a monthly limit. The number comes from `getUsage(userId)`.
 - **Usage is derived from the sample ledger, not hard-coded.** `getUsage` counts the sample user's ads created this UTC calendar month that are not `failed`. Because: the real `Generation` table is the ledger, and failed jobs are refunded. Deriving it now keeps the pill consistent with the chats on screen. The sample user is on Free: limit 10, 2 variations.
 - **Assistant text is derived in the UI from ad statuses** by one pure function (`statusLine(ads)`):
   - all waiting: "Waiting to start · 2 ads"

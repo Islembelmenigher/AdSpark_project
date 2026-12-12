@@ -170,7 +170,7 @@ export function SignUpForm() {
         title={
           <>
             Create your <br />
-            AdMuse account
+            AdSpark account
           </>
         }
         subtitle="Start creating polished product ads in minutes."

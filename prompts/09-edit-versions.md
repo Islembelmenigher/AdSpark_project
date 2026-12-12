@@ -39,7 +39,7 @@ They press the yellow action button. The request appears in the conversation, ta
 - **How an effect becomes a stored, private asset (the effect engine).** Cloudinary has no task API for these effects. They are transformations, made the first time their URL is requested. So the job does this:
   1. Builds the **signed** URL `…/image/authenticated/s--…--/e_gen_…/generations/<source>.png` with our API secret. Strict transformations allow it because it's signed.
   2. Requests it every 2 s. While Cloudinary is making it, the answer is `423`. A `4xx` with `X-Cld-Error` is a failure (AGENTS.md: silent failures show only there).
-  3. On `200`, **uploads that URL** to `generations/<generationId>` with `type: authenticated`, `overwrite: false` and the `admuse_results` preset.
+  3. On `200`, **uploads that URL** to `generations/<generationId>` with `type: authenticated`, `overwrite: false` and the `adspark_results` preset.
   4. Reads the result back with the Admin API through the existing `finalizeResult`, which validates it with zod.
 
   Why this keeps invariant 10 without a task id: the derived image is identified by its URL, so asking again for the same URL never makes or bills it twice. The upload goes to a fixed public id with `overwrite: false`, so it is safe to retry. The URL has an explicit `.png` and no `f_auto`, because `f_auto` would make one AI derivation per browser format and re-bill each one (AGENTS.md: double billing). Rejected:
@@ -158,7 +158,7 @@ They press the yellow action button. The request appears in the conversation, ta
   - Edit: 1 Image Generation run (about 2 credits on `economy_fast`).
   - Background: about 230 transformations.
   - Remove: about 50 transformations.
-  - AdMuse charges **0** until lesson 10; each pill will then be 1 generation (AGENTS.md).
+  - AdSpark charges **0** until lesson 10; each pill will then be 1 generation (AGENTS.md).
 - **Real spend in this plan's tests:** at most **1 Edit, 2 Backgrounds and 2 Removes**, about 2 Image Generation credits and 0.6 transformation credits:
   - Step 1's probe: 1 Background and 1 Remove, on one check image.
   - The browser check: 1 of each pill.
@@ -291,7 +291,7 @@ They press the yellow action button. The request appears in the conversation, ta
 
 **Spent:** 2 Backgrounds and 2 Removes (budget 2 and 2), about 0.56 transformation credits. 0 Edits: both Edit starts were refused with `429 rate_limit_error MG_00602` because the account's Image Generation quota was used up (51 of 50 this month). A refused start begins nothing, so neither was billed, and the jobs failed with "you weren't charged", as designed. Then, on the new account: 1 Edit (budget 1), about 2 Image Generation credits at `economy_fast`.
 
-**Environment changes while closing (not code):** Cloudinary moved to a new account. `setup:cloudinary` created `admuse_results` there, and `check:uploads` passes 19 of 20; strict transformations still read as off. The plan 05 `create-db` database expired unclaimed on 2026-11-30, so a new one was created, the 2 committed migrations were applied, and it was reseeded. Rows from before the switch are gone with the old database.
+**Environment changes while closing (not code):** Cloudinary moved to a new account. `setup:cloudinary` created `adspark_results` there, and `check:uploads` passes 19 of 20; strict transformations still read as off. The plan 05 `create-db` database expired unclaimed on 2026-11-30, so a new one was created, the 2 committed migrations were applied, and it was reseeded. Rows from before the switch are gone with the old database.
 
 **Differences from the plan, and why:**
 - **Signing.** Cloudinary checks a signed URL against the *decoded* transformation. The SDK's `{ effect }` turns spaces into `_`, and it signs a pre-encoded `%20` next to a `;` wrongly (401). `effectUrl` uses `raw_transformation` with plain words instead, and the saved effect strings are readable text.

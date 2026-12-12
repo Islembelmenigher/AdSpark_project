@@ -1,4 +1,4 @@
-# AdMuse data model
+# AdSpark data model
 
 Status: agreed with the user on 2026-11-27 in a design session. No tables exist yet; the database plan builds this.
 Change it only with the user, and with a migration.

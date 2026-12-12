@@ -6,7 +6,7 @@
 @import "tailwindcss";
 
 /*
- * AdMuse design tokens: the single source of truth for how the app looks.
+ * AdSpark design tokens: the single source of truth for how the app looks.
  *
  * Tailwind's default palette, fonts, text sizes, radii and shadows are reset,
  * so these tokens are the only ones that exist as utilities. A raw class like

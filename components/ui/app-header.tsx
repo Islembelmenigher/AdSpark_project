@@ -42,7 +42,7 @@ export function AppHeader({ variant = "app", active, actions, className }: AppHe
         className,
       )}
     >
-      <Link href="/" className={cx("rounded-control", focusRing)} aria-label="AdMuse home">
+      <Link href="/" className={cx("rounded-control", focusRing)} aria-label="AdSpark home">
         <Logo />
       </Link>
 

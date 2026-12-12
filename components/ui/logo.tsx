@@ -8,7 +8,7 @@ type LogoProps = {
 };
 
 /**
- * The AdMuse mark: a dot, then two leaves (rounded at top-left and bottom-right),
+ * The AdSpark mark: a dot, then two leaves (rounded at top-left and bottom-right),
  * traced from the sign-in and sign-up designs (plan 04). Optionally followed by the wordmark.
  */
 export function Logo({ withWordmark = true, tone = "teal", className }: LogoProps) {
@@ -18,7 +18,7 @@ export function Logo({ withWordmark = true, tone = "teal", className }: LogoProp
         viewBox="0 0 66 30"
         className={cx("h-7 w-auto", tone === "teal" ? "text-teal-bright" : "text-cream")}
         aria-hidden={withWordmark}
-        aria-label={withWordmark ? undefined : "AdMuse"}
+        aria-label={withWordmark ? undefined : "AdSpark"}
         role="img"
       >
         <g fill="currentColor">
@@ -28,7 +28,7 @@ export function Logo({ withWordmark = true, tone = "teal", className }: LogoProp
         </g>
       </svg>
       {withWordmark && (
-        <span className="font-display text-logo font-bold tracking-display">AdMuse</span>
+        <span className="font-display text-logo font-bold tracking-display">AdSpark</span>
       )}
     </span>
   );

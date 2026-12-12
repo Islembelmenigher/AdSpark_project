@@ -18,7 +18,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "AdMuse",
+  title: "AdSpark",
   description: "AI product ad studio.",
 };
 

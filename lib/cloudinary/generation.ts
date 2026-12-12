@@ -17,8 +17,8 @@ import { z } from "zod";
 import { credentials, describe, httpCode, sdk, withTimeout } from "./client";
 
 /** The signed preset every result is stored with. `npm run setup:cloudinary` creates or fixes it. */
-export const RESULTS_PRESET = "admuse_results";
-export const RESULT_TAG = "admuse-result";
+export const RESULTS_PRESET = "adspark_results";
+export const RESULT_TAG = "adspark-result";
 
 /**
  * What the preset must say. The API ignores `type` (AGENTS.md gotcha), so results still

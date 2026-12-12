@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/admuse-jetbrains.iml" filepath="$PROJECT_DIR$/.idea/admuse-jetbrains.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/adspark-jetbrains.iml" filepath="$PROJECT_DIR$/.idea/adspark-jetbrains.iml" />
     </modules>
   </component>
 </project>

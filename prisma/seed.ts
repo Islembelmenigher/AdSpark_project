@@ -160,7 +160,7 @@ const OTHER: SampleChat[] = [
 
 /** A stable uuid for (account, key): the same inputs always give the same id. */
 function seedId(userId: string, key: string) {
-  const hex = createHash("sha256").update(`admuse-seed:${userId}:${key}`).digest("hex");
+  const hex = createHash("sha256").update(`adspark-seed:${userId}:${key}`).digest("hex");
   // uuid layout, version 8 ("custom"), RFC 9562 variant.
   const variant = ((parseInt(hex[16], 16) & 0x3) | 0x8).toString(16);
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-8${hex.slice(13, 16)}-${variant}${hex.slice(17, 20)}-${hex.slice(20, 32)}`;

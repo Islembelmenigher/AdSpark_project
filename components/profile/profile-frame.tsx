@@ -22,7 +22,7 @@ export function ProfileFrame({ active, children }: { active: ProfileSection; chi
           </InlineError>
         </div>
         <ProfileNav active={active} />
-        <Barcode value="ADMUSE-CREATIVE-PROFILE-2026" size="h-5 w-40" className="mt-4 hidden lg:block" />
+        <Barcode value="ADSPARK-CREATIVE-PROFILE-2026" size="h-5 w-40" className="mt-4 hidden lg:block" />
       </CornerFrame>
 
       <CornerFrame size="lg" className="flex min-w-0 flex-col gap-6 overflow-x-clip px-4 py-8 md:px-8 lg:py-10">
